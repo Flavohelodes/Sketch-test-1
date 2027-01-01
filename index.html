@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Летопись Судьбы — симулятор жизни</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="embers"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
+
+  <header>
+    <h1>Летопись Судьбы</h1>
+    <p class="sub">симулятор жизни · рождение в случайной стране · III Эпоха</p>
+  </header>
+
+  <main>
+    <section class="panel char">
+      <div class="crest">
+        <div class="portrait" id="portrait">👶</div>
+      </div>
+      <h2 id="cname">…</h2>
+      <p id="cmeta" class="meta">…</p>
+      <p id="cage" class="meta age">…</p>
+
+      <div class="bars">
+        <div class="barrow"><span>❤️ Здоровье</span><div class="bar"><div class="fill good" id="bHealth"></div></div></div>
+        <div class="barrow"><span>😊 Счастье</span><div class="bar"><div class="fill good" id="bHappy"></div></div></div>
+        <div class="barrow"><span>🧠 Ум</span><div class="bar"><div class="fill good" id="bSmarts"></div></div></div>
+        <div class="barrow"><span>✨ Внешность</span><div class="bar"><div class="fill good" id="bLooks"></div></div></div>
+      </div>
+
+      <div class="moneyline">💰 <b id="money">…</b></div>
+      <p id="jobline" class="meta">…</p>
+      <p id="relics" class="relics"></p>
+      <p id="countryStats" class="meta dim">…</p>
+    </section>
+
+    <section class="panel feedwrap">
+      <h3 class="feedtitle">📜 Летопись событий</h3>
+      <ul id="feed"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="actionsbar">
+      <button class="btn" onclick="GAME.openDrawer('family')">👨‍👩‍👧 Семья</button>
+      <button class="btn" onclick="GAME.openDrawer('love')">❤️ Сердце</button>
+      <button class="btn" onclick="GAME.openDrawer('career')">💼 Карьера</button>
+      <button class="btn" onclick="GAME.openDrawer('edu')">🎓 Учёба</button>
+      <button class="btn" onclick="GAME.openDrawer('assets')">🏠 Имущество</button>
+      <button class="btn" onclick="GAME.openDrawer('life')">🍵 Досуг</button>
+    </div>
+    <button id="ageBtn" class="btn big" onclick="GAME.ageUp()">⌛ Прожить год</button>
+    <p class="hint">Нажми «Прожить год», чтобы листать Летопись. Страну и семью выбирает судьба — по статистике реального мира.</p>
+  </footer>
+
+  <!-- Ящик действий -->
+  <div id="drawer" class="overlay">
+    <div class="sheet">
+      <div class="sheethead">
+        <h3>Действия</h3>
+        <button class="btn small" onclick="GAME.closeDrawer()">✕ Закрыть</button>
+      </div>
+      <div id="drawerTabs" class="dtabs">
+        <button class="dtab" data-tab="family" onclick="GAME.openDrawer('family')">Семья</button>
+        <button class="dtab" data-tab="love" onclick="GAME.openDrawer('love')">Сердце</button>
+        <button class="dtab" data-tab="career" onclick="GAME.openDrawer('career')">Карьера</button>
+        <button class="dtab" data-tab="edu" onclick="GAME.openDrawer('edu')">Учёба</button>
+        <button class="dtab" data-tab="assets" onclick="GAME.openDrawer('assets')">Имущество</button>
+        <button class="dtab" data-tab="life" onclick="GAME.openDrawer('life')">Досуг</button>
+      </div>
+      <div id="drawerBody" class="sheetbody"></div>
+    </div>
+  </div>
+
+  <!-- Событие с выбором -->
+  <div id="evModal" class="overlay">
+    <div class="evcard">
+      <div id="evText"></div>
+      <div id="evOpts"></div>
+    </div>
+  </div>
+
+  <!-- Смерть -->
+  <div id="deathOverlay" class="overlay dark">
+    <div class="deathcard">
+      <p class="deatheye">👁 Здесь заканчивается твоя дорога</p>
+      <div id="deathBody"></div>
+      <button class="btn big" onclick="GAME.rebirth()">🌱 Родиться заново в другой стране</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
